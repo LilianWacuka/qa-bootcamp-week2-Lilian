@@ -1,71 +1,77 @@
 # QA Bootcamp Week 2 Starter
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+This project contains Playwright tests and practice materials for the Toolshop website and API.
 
-- TypeScript
-- Playwright (UI testing)
-- Postman (API testing)
-- The Toolshop REST API
+## Access the repository
 
-There are no tests in this repo. You will write them during the week.
+Clone this project from GitHub and open the project directory:
+
+```bash
+git clone https://github.com/LilianWacuka/qa-bootcamp-week2-Lilian.git
+cd qa-bootcamp-week2-Lilian
+```
+
+In Visual Studio Code, run `code .` from the project directory, or choose **File > Open Folder** and select the cloned folder.
 
 ## Prerequisites
 
-Install these before you start:
-
-- [Node.js](https://nodejs.org/) (the current LTS version)
+- [Node.js](https://nodejs.org/) (current LTS version, which includes npm)
 - [Git](https://git-scm.com/)
-- [VS Code](https://code.visualstudio.com/)
+- [Visual Studio Code](https://code.visualstudio.com/) (optional)
 
-## Setup
+## Set up the project
 
-Run these steps in order from a terminal.
+From the repository root, install the project dependencies and Playwright's Chromium browser:
 
-1. Clone the repo and open the folder:
+```bash
+npm install
+npx playwright install chromium
+```
 
-   ```bash
-   git clone <repo-url>
-   cd qa-bootcamp-week2-starter
-   ```
+`npm test` does not require an environment file. To also run the setup/API check, create a `.env` file in the project root and add:
 
-2. Install the dependencies:
 
-   ```bash
-   npm install
-   ```
+Then run:
 
-3. Install the Chromium browser for Playwright:
+```bash
+npm run check
+```
 
-   ```bash
-   npx playwright install chromium
-   ```
+The check requests the API's `/products` endpoint and prints `PASS` if it is reachable. `.env` is ignored by Git; do not commit it.
 
-4. Copy `.env.example` to `.env`:
+## Run the tests
 
-   ```bash
-   cp .env.example .env
-   ```
+Run all tests discovered in the configured `tests/` directory:
 
-   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different URLs.
+```bash
+npm test
+```
 
-5. Check that your setup works:
+Run the quantity test only:
 
-   ```bash
-   npm run check
-   ```
+```bash
+npx playwright test tests/quantity.spec.ts
+```
 
-   This sends a GET request to the Toolshop API's `/products` endpoint (no login needed). If everything is set up correctly, it prints your Node version, the HTTP status (200), the number of products, and a last line that says `PASS`.
+Open the tests in a visible browser or use Playwright's interactive runner:
 
-> **Warning:** never commit `.env`. It is where your own settings and, later in the course, your secrets (keys, tokens, passwords) live. It is listed in `.gitignore` so Git ignores it. Do not remove it from there.
+```bash
+npx playwright test --headed
+npx playwright test --ui
+```
 
-## Folders
+The tests use the hosted Practice Software Testing site; they do not start a local website. Playwright prints results in the terminal and saves generated test artifacts under `test-results/`.
 
-| Folder     | What it is for |
-|------------|----------------|
-| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
-| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
+## Project files
 
-## Scripts
-
-- `npm run check`: checks your `.env` and that you can reach the Toolshop API.
-- `npm test`: runs the Playwright tests in `tests/`.
+| File or folder | Purpose |
+|---|---|
+| `tests/quantity.spec.ts` | Browser test that checks a shopper can increase the product quantity to 2. |
+| `src/Pages/quantity.ts` | `AddQuantity` page object: opens the product page and locates/updates its quantity field. |
+| `src/endpoints/get.spec.ts` | API test that requests the products endpoint and expects HTTP 200. It is outside the configured `tests/` directory, so `npm test` does not discover it currently. |
+| `features/cartFlow.feature` | Gherkin-style cart scenario notes; it is not executable with the current Playwright-only setup. |
+| `scripts/check.ts` | Checks the Toolshop API connection; run it with `npm run check`. |
+| `playwright.config.ts` | Sets `tests/` as the test directory, configures Chromium and the list reporter, and loads environment variables. |
+| `package.json` | Lists project dependencies and the `test` and `check` npm scripts. |
+| `tsconfig.json` | TypeScript compiler settings for the project. |
+| `test-results/` | Generated Playwright test artifacts; this folder is ignored by Git. |
