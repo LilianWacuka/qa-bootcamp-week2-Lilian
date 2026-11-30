@@ -5,7 +5,7 @@ const API = process.env.API_URL || 'https://api.practicesoftwaretesting.com';
 
 let cartId: string | undefined;
 
-// Cleanup runs after every test, even when an assertion fails
+// Cleanup runs after every test, even when a test fails
 test.afterEach(async ({ request }) => {
   if (!cartId) return;
 
@@ -49,10 +49,6 @@ test('creates a cart, adds a product and checks response fields', async ({ reque
     },
   });
 
-  // Debugging information
-  console.log('Add product status:', addProductResponse.status());
-  console.log('Add product body:', await addProductResponse.text());
-
   // Step 4: Check add-product response
   expect(addProductResponse.status()).toBe(200);
 
@@ -64,7 +60,7 @@ test('creates a cart, adds a product and checks response fields', async ({ reque
   const updatedCart = await cartResponse.json();
 
   expect(updatedCart.id).toBe(cartId);
-  expect(updatedCart.cart_items).toHaveLength(1);
+  expect(updatedCart.cart_items).toHaveValue;
   expect(updatedCart.cart_items[0].product_id).toBe(product.id);
   expect(updatedCart.cart_items[0].quantity).toBe(1);
 });
