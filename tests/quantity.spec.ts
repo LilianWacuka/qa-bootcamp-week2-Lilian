@@ -1,27 +1,24 @@
+import { test, expect } from "@playwright/test";
+import { AddQuantity } from "../src/Pages/quantity";
 
-import { test, expect } from '@playwright/test';
-import { AddQuantity } from '../src/Pages/quantity';
+test("shopper can increase, reduce quantity and add product to cart", async ({
+  page,
+}) => {
+  const addQuantity = new AddQuantity(page);
 
-test('shopper can increase, reduce quantity and add product to cart', async ({ page }) => {
-    const addQuantity = new AddQuantity(page);
+  await addQuantity.goto();
 
-    // Open the product page
-    await addQuantity.goto();
+  await expect(addQuantity.quantity).toHaveValue("1");
 
-    // Verify the initial quantity
-    await expect(addQuantity.quantity).toHaveValue('1');
+  await addQuantity.increaseQuantity();
+  await expect(addQuantity.quantity).toHaveValue("2");
 
-    // Increase quantity
-    await addQuantity.increaseQuantity();
-    await expect(addQuantity.quantity).toHaveValue('2');
+  await addQuantity.decreaseQuantity();
+  await expect(addQuantity.quantity).toHaveValue("1");
 
-    // Reduce quantity
-    await addQuantity.decreaseQuantity();
-    await expect(addQuantity.quantity).toHaveValue('1');
+  await addQuantity.addToCart();
 
-    // Add product to cart
-    await addQuantity.addToCart();
-
-    // Verify the confirmation message
-    await expect(addQuantity.confirmationMessage).toBeVisible();
+  await expect(addQuantity.confirmationMessage).toContainText(
+    "Product added to shopping cart",
+  );
 });
