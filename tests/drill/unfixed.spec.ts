@@ -11,6 +11,6 @@ test('unfixed save drill', async ({ page }) => {
 
   await page.locator('#save').click();
 
-  // Fixed wait of 500 milliseconds
+  // changed the fixed wait now it can save
 await expect(page.locator('#status')).toHaveText('Saved');
 });
