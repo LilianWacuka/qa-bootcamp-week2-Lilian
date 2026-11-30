@@ -11,12 +11,10 @@ export class AddQuantity {
 
     constructor(page: Page) {
         this.page = page;
-        this.quantityInput = page.locator('[data-test="quantity]')
+        this.quantityInput = page.locator('[data-test="quantity]');
         this.cartQuantity = page.locator('[data-test="increase-quantity"]');
-        this.addtoCartButton =page.locator('data-test="add-to-cart')
-        this.cartLink =page.locator('locatordata-test="nav-cart')
-
-        
+        this.addtoCartButton =page.locator('data-test="add-to-cart');
+        this.cartLink =page.locator('locatordata-test="nav-cart');
     }
 
     async addQuantityToCart(quantity: number) {
