@@ -1,13 +1,6 @@
 # QA Bootcamp Week 2 Starter
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
-
-- TypeScript
-- Playwright (UI testing)
-- Postman (API testing)
-- The Toolshop REST API
-
-There are no tests in this repo. You will write them during the week.
+This branch contains a Playwright API test suite for creating and managing shopping carts.
 
 ## Prerequisites
 
@@ -62,8 +55,42 @@ Run these steps in order from a terminal.
 
 | Folder     | What it is for |
 |------------|----------------|
-| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
+| `tests/`   | Playwright test specifications. `api-cart.spec.ts` contains the shopping cart API tests. |
 | `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
+
+## Week 2 Day 9: Shopping Cart API Tests
+
+The test suite in `tests/api-cart.spec.ts` exercises the Toolshop cart API and performs the following tasks:
+
+1. Retrieves products and dynamically selects the first available product.
+2. Creates a new cart using `POST /carts`.
+3. Adds one unit of the selected product to the cart using `POST /carts/{cartId}`.
+4. Retrieves the cart using `GET /carts/{cartId}`.
+5. Verifies the cart ID, cart item count, product ID, and quantity.
+6. Deletes the cart after each test so test data is cleaned up.
+7. Sends a request for a nonexistent cart ID and verifies that the API returns `404`.
+
+The API base URL defaults to `https://api.practicesoftwaretesting.com`. It can be overridden with `API_URL` in `.env`.
+
+## Running the API tests
+
+Run all tests:
+
+```bash
+npm test
+```
+
+Run only the shopping cart API test file:
+
+```bash
+npx playwright test tests/api-cart.spec.ts
+```
+
+Run the tests with a list of all executed steps:
+
+```bash
+npx playwright test tests/api-cart.spec.ts --reporter=list
+```
 
 ## Scripts
 
