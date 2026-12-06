@@ -1,77 +1,164 @@
-# QA Bootcamp Week 2 Starter
+# QA Bootcamp – Week 2
 
-This project contains Playwright tests and practice materials for the Toolshop website and API.
+This repository contains TypeScript practice examples and Playwright tests completed during Week 2 of the QA Bootcamp. The tests cover browser functionality on the Practice Software Testing website and a Toolshop API connectivity check.
 
 ## Access the repository
 
-Clone this project from GitHub and open the project directory:
+The project is available on [GitHub](https://github.com/LilianWacuka/qa-bootcamp-week2-Lilian).
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/LilianWacuka/qa-bootcamp-week2-Lilian.git
 cd qa-bootcamp-week2-Lilian
 ```
 
-In Visual Studio Code, run `code .` from the project directory, or choose **File > Open Folder** and select the cloned folder.
+Open the project in Visual Studio Code:
 
-## Prerequisites
+```bash
+code .
+```
 
-- [Node.js](https://nodejs.org/) (current LTS version, which includes npm)
+## Requirements
+
+- [Node.js](https://nodejs.org/) (LTS version, including npm)
 - [Git](https://git-scm.com/)
 - [Visual Studio Code](https://code.visualstudio.com/) (optional)
 
-## Set up the project
+## Project setup
 
-From the repository root, install the project dependencies and Playwright's Chromium browser:
+From the project root, install dependencies and the Chromium browser:
 
 ```bash
 npm install
 npx playwright install chromium
 ```
 
-`npm test` does not require an environment file. To also run the setup/API check, create a `.env` file in the project root and add:
-
-
-Then run:
+If an `.env.example` file is available, copy it:
 
 ```bash
-npm run check
+cp .env.example .env
 ```
 
-The check requests the API's `/products` endpoint and prints `PASS` if it is reachable. `.env` is ignored by Git; do not commit it.
+Otherwise, create a `.env` file and configure the environment variables required by the project scripts and Playwright configuration.
 
-## Run the tests
+The `.env` file is ignored by Git and should not be committed.
 
-Run all tests discovered in the configured `tests/` directory:
+## Day 6 – TypeScript examples
+
+The `src/basics/` folder contains examples covering common TypeScript concepts:
+
+| File           | Description                                       |
+| -------------- | ------------------------------------------------- |
+| `arrays.ts`    | Arrays and array destructuring                    |
+| `enums.ts`     | Numeric enums                                     |
+| `functions.ts` | Functions with typed parameters and return values |
+| `object.ts`    | Object property types                             |
+| `tuple.ts`     | Tuples with fixed element types                   |
+| `typealias.ts` | Defining and using type aliases                   |
+| `union.ts`     | Union types and narrowing                         |
+| `index.ts`     | Basic variables and conditional statements        |
+
+### Run a TypeScript example
+
+From the project root:
+
+```bash
+npx tsx src/basics/arrays.ts
+```
+
+Replace `arrays.ts` with another example filename to run a different file.
+
+### User profile validator
+
+The file `src/profile/profile-validator.ts` contains a `UserProfile` type and sample profiles.
+
+It demonstrates optional properties and the use of the nullish coalescing operator (`??`) when checking notification settings.
+
+Run it using:
+
+```bash
+npx tsx src/profile/profile-validator.ts
+```
+
+## Day 7 – Playwright browser tests
+
+The following tests cover basic website functionality:
+
+| Test file                    | What it tests                                                                    |
+| ---------------------------- | -------------------------------------------------------------------------------- |
+| `tests/homepage.spec.ts`     | Opens the homepage and checks that the expected navigation link is visible       |
+| `tests/search.spec.ts`       | Searches for products and verifies the expected results                          |
+| `tests/invalidLogin.spec.ts` | Attempts login with invalid credentials and checks that an error message appears |
+
+## Day 8 – Quantity and API tests
+
+Day 8 extends the Playwright practice with product quantity functionality and API testing.
+
+| File                        | Purpose                                                          |
+| --------------------------- | ---------------------------------------------------------------- |
+| `tests/quantity.spec.ts`    | Checks that a shopper can increase the product quantity          |
+| `src/Pages/quantity.ts`     | Page Object Model for interacting with the product quantity page |
+| `src/endpoints/get.spec.ts` | API test that checks the products endpoint                       |
+| `features/cartFlow.feature` | Gherkin-style cart scenario notes                                |
+| `scripts/check.ts`          | Checks connectivity to the Toolshop API                          |
+
+## Running the Playwright tests
+
+Run all configured tests:
 
 ```bash
 npm test
 ```
 
-Run the quantity test only:
+Run an individual test:
 
 ```bash
+npx playwright test tests/homepage.spec.ts
+```
+
+You can also run the other test files individually:
+
+```bash
+npx playwright test tests/search.spec.ts
+npx playwright test tests/invalidLogin.spec.ts
 npx playwright test tests/quantity.spec.ts
 ```
 
-Open the tests in a visible browser or use Playwright's interactive runner:
+Run tests with a visible browser:
 
 ```bash
 npx playwright test --headed
+```
+
+Open Playwright's interactive test runner:
+
+```bash
 npx playwright test --ui
 ```
 
-The tests use the hosted Practice Software Testing site; they do not start a local website. Playwright prints results in the terminal and saves generated test artifacts under `test-results/`.
+## Running the API connectivity check
 
-## Project files
+Run:
 
-| File or folder | Purpose |
-|---|---|
-| `tests/quantity.spec.ts` | Browser test that checks a shopper can increase the product quantity to 2. |
-| `src/Pages/quantity.ts` | `AddQuantity` page object: opens the product page and locates/updates its quantity field. |
-| `src/endpoints/get.spec.ts` | API test that requests the products endpoint and expects HTTP 200. It is outside the configured `tests/` directory, so `npm test` does not discover it currently. |
-| `features/cartFlow.feature` | Gherkin-style cart scenario notes; it is not executable with the current Playwright-only setup. |
-| `scripts/check.ts` | Checks the Toolshop API connection; run it with `npm run check`. |
-| `playwright.config.ts` | Sets `tests/` as the test directory, configures Chromium and the list reporter, and loads environment variables. |
-| `package.json` | Lists project dependencies and the `test` and `check` npm scripts. |
-| `tsconfig.json` | TypeScript compiler settings for the project. |
-| `test-results/` | Generated Playwright test artifacts; this folder is ignored by Git. |
+```bash
+npm run check
+```
+
+The check requests the Toolshop API's `/products` endpoint and reports whether the API is reachable.
+
+## Test reports and artifacts
+
+Playwright displays test results in the terminal. Generated test artifacts, including failure information and traces when configured, are stored in the `test-results/` directory.
+
+## Project configuration
+
+| File                   | Purpose                                           |
+| ---------------------- | ------------------------------------------------- |
+| `package.json`         | Project dependencies and npm scripts              |
+| `playwright.config.ts` | Playwright test configuration                     |
+| `tsconfig.json`        | TypeScript compiler configuration                 |
+| `.env`                 | Local environment variables; not committed to Git |
+| `test-results/`        | Generated test artifacts                          |
+
+**Note:** The Playwright browser tests run against the hosted Practice Software Testing website. They do not start a local website.
