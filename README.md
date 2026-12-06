@@ -1,71 +1,52 @@
-# QA Bootcamp Week 2 Starter
+# Week 2 - Day 6 TypeScript Examples
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+## Basic TypeScript example
+This folder contains small TypeScript examples covering common language features:
 
-- TypeScript
-- Playwright (UI testing)
-- Postman (API testing)
-- The Toolshop REST API
+- `arrays.ts` — arrays and array destructuring
+- `enums.ts` — numeric enums
+- `functions.ts` — functions with typed parameters and return values
+- `object.ts` — object property types
+- `tuple.ts` — tuples with fixed element types
+- `typealias.ts` — defining and using a type alias
+- `union.ts` — union types and narrowing
+- `index.ts` — a basic number variable and conditional
 
-There are no tests in this repo. You will write them during the week.
+## How to run an example
 
-## Prerequisites
+From the project root, run a file with `tsx` using `npx`:
 
-Install these before you start:
+```bash
+npx tsx src/basics/arrays.ts
+```
 
-- [Node.js](https://nodejs.org/) (the current LTS version)
-- [Git](https://git-scm.com/)
-- [VS Code](https://code.visualstudio.com/)
+Replace `arrays.ts` with another filename to run a different example. You can
+also run a file from inside this folder:
+`enums.ts`demonstrates a numeric enum:
 
-## Setup
+- `Size.Small` has the value `1`.
+- `Size.Medium` has the value `2`.
+- `Size.Large` has the value `3`.
 
-Run these steps in order from a terminal.
+It assigns `Size.Small` to `mySize` and prints `1` to the terminal.
+```bash
+cd src/basics
 
-1. Clone the repo and open the folder:
+```
+Use `npx tsx <filename>.ts`; `npx <filename>.ts` makes npm look for a package
+with that name instead of executing the local TypeScript file.
 
-   ```bash
-   git clone <repo-url>
-   cd qa-bootcamp-week2-starter
-   ```
 
-2. Install the dependencies:
+## User profile validator
 
-   ```bash
-   npm install
-   ```
+The file [profile/validator.ts](profile/validator.ts) defines a `UserProfile` type and three sample profiles.
 
-3. Install the Chromium browser for Playwright:
+- `settings` is optional.
+- `isnotified()` reads `settings.notifications`.
+- The `?? false` fallback returns `false` when a profile has no notification setting.
 
-   ```bash
-   npx playwright install chromium
-   ```
+The profile examples print `true`, `false`, and `false` when the file runs:
 
-4. Copy `.env.example` to `.env`:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different URLs.
-
-5. Check that your setup works:
-
-   ```bash
-   npm run check
-   ```
-
-   This sends a GET request to the Toolshop API's `/products` endpoint (no login needed). If everything is set up correctly, it prints your Node version, the HTTP status (200), the number of products, and a last line that says `PASS`.
-
-> **Warning:** never commit `.env`. It is where your own settings and, later in the course, your secrets (keys, tokens, passwords) live. It is listed in `.gitignore` so Git ignores it. Do not remove it from there.
-
-## Folders
-
-| Folder     | What it is for |
-|------------|----------------|
-| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
-| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
-
-## Scripts
-
-- `npm run check`: checks your `.env` and that you can reach the Toolshop API.
-- `npm test`: runs the Playwright tests in `tests/`.
+```bash
+npx tsx src/profile/validator.ts
+```
