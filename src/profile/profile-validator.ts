@@ -1,32 +1,42 @@
-// create a user profile validator
 type UserProfile = {
-    id: string; 
-    userName: string;
-    settings?: {
-        notifications: boolean;
-    };
+  id: number;
+  username: string;
+  settings?: {
+    notifications?: boolean;
+  };
+};
+
+const user1: UserProfile = {
+  id: 234,
+  username: "Mais",
+  settings: { notifications: true },
+}; 
+const user2: UserProfile = { id: 289, username: "Amani" }; 
+const user3: UserProfile = { id: 907, username: "Paula", settings: {} }; 
+
+function isValid(user: UserProfile): boolean {
+  
+  if (user.settings === undefined) return true;
+
+  
+  if (user.settings.notifications === undefined) return true;
+
+  
+  return typeof user.settings.notifications === "boolean";
 }
-const user1: UserProfile ={
-    id: '234',
-    userName: 'Mais',
-    settings:{
-        notifications: true
-    }
+
+function isNotified(user: UserProfile): boolean {
+  return user.settings?.notifications ?? false;
 }
-const user2: UserProfile ={
-    id: '289',
-    userName: 'Amani',
-}
-const user3: UserProfile ={
-    id:'907',
-    userName: 'Paula',
-    settings:{
-        notifications: false
-    }
-}
-function isNotified(user: UserProfile): boolean{
-    return user.settings?.notifications ?? false;
-}
-console.log(isNotified(user1))
-console.log(isNotified(user2))
-console.log(isNotified(user3))
+
+[user1, user2, user3].forEach((user) => {
+  console.log(
+    user.username,
+    isValid(user) ? "valid" : "invalid",
+    isNotified(user),
+  );
+});
+
+// Mais valid true
+// Amani valid false
+// Paula valid false
