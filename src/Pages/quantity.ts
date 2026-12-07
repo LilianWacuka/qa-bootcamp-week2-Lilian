@@ -1,28 +1,32 @@
-
-import { Page, Locator, expect } from '@playwright/test';
+import { Page, Locator, expect } from "@playwright/test";
 
 export class AddQuantity {
-    readonly page: Page;
-    readonly quantityInput: Locator;
-    readonly addtoCartButton: Locator;
-    readonly cartLink: Locator;
-    readonly cartQuantity: Locator;
-    
+  readonly page: Page;
+  readonly quantityInput: Locator;
+  readonly addToCartButton: Locator;
+  readonly cartLink: Locator;
+  readonly cartQuantity: Locator;
 
-    constructor(page: Page) {
-        this.page = page;
-        this.quantityInput = page.locator('[data-test="quantity]');
-        this.cartQuantity = page.locator('[data-test="increase-quantity"]');
-        this.addtoCartButton =page.locator('data-test="add-to-cart');
-        this.cartLink =page.locator('locatordata-test="nav-cart');
-    }
+  constructor(page: Page) {
+    this.page = page;
+    this.quantityInput = page.locator('[data-test="quantity"]');
+    this.addToCartButton = page.locator('[data-test="add-to-cart"]');
+    this.cartLink = page.locator('[data-test="nav-cart"]');
+    this.cartQuantity = page.locator('[data-test="product-quantity"]');
+  }
 
-    async addQuantityToCart(quantity: number) {
-        await this.page.goto('https://practicesoftwaretesting.com/product/1');
+  async goto() {
+    await this.page.goto("https://practicesoftwaretesting.com/");
+    await this.page.locator('[data-test^="product-"]').first().click();
+  }
 
-        await expect(this.quantityInput).toBeVisible()
-        await this.quantityInput.fill(String(quantity))
-    }
+  async addQuantityToCart(quantity: number) {
+    await expect(this.quantityInput).toBeVisible();
+    await this.quantityInput.fill(String(quantity));
+    await this.addToCartButton.click();
+  }
 
-                       
+  async openCart() {
+    await this.cartLink.click();
+  }
 }
