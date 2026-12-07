@@ -1,34 +1,42 @@
-# QA Bootcamp Week 2 Starter
+# QA Bootcamp – Week 2
 
-This project contains Playwright tests and practice materials for the Toolshop website and API.
+This repository contains TypeScript practice examples and Playwright tests completed during Week 2 of the QA Bootcamp. The exercises cover TypeScript fundamentals, browser automation, API testing, and shopping cart functionality using the Practice Software Testing website and Toolshop API.
 
-## Access the repository
+## Access the Repository
 
-Clone this project from GitHub and open the project directory:
+The project is available on [GitHub](https://github.com/LilianWacuka/qa-bootcamp-week2-Lilian).
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/LilianWacuka/qa-bootcamp-week2-Lilian.git
 cd qa-bootcamp-week2-Lilian
 ```
 
-In Visual Studio Code, run `code .` from the project directory, or choose **File > Open Folder** and select the cloned folder.
+Open the project in Visual Studio Code:
 
-## Prerequisites
+```bash
+code .
+```
 
-- [Node.js](https://nodejs.org/) (current LTS version, which includes npm)
+## Requirements
+
+- [Node.js](https://nodejs.org/) (LTS version, including npm)
 - [Git](https://git-scm.com/)
 - [Visual Studio Code](https://code.visualstudio.com/) (optional)
 
-## Set up the project
+## Project Setup
 
-From the repository root, install the project dependencies and Playwright's Chromium browser:
+From the project root, install dependencies and the Chromium browser:
 
 ```bash
 npm install
 npx playwright install chromium
 ```
 
-`npm test` does not require an environment file. To set custom service URLs, create a `.env` file in the project root:
+### Environment Variables
+
+The project uses the following environment variables:
 
 ```dotenv
 # Base URL of the Toolshop website
@@ -39,130 +47,204 @@ TOOLSHOP_API_URL=https://api.practicesoftwaretesting.com
 API_URL=https://api.practicesoftwaretesting.com
 ```
 
-Then run:
+Create a `.env` file in the project root if you need to configure custom service URLs. The API tests use the default API URL when `API_URL` is not provided.
+
+The `.env` file is ignored by Git and should not be committed.
+
+## Day 6 – TypeScript Examples
+
+The `src/basics/` folder contains examples covering common TypeScript concepts.
+
+| File | Description |
+|---|---|
+| `arrays.ts` | Arrays and array destructuring |
+| `enums.ts` | Numeric enums |
+| `functions.ts` | Functions with typed parameters and return values |
+| `object.ts` | Object property types |
+| `tuple.ts` | Tuples with fixed element types |
+| `typealias.ts` | Defining and using type aliases |
+| `union.ts` | Union types and narrowing |
+| `index.ts` | Basic variables and conditional statements |
+
+### Run a TypeScript Example
+
+From the project root:
 
 ```bash
-npm run check
+npx tsx src/basics/arrays.ts
 ```
 
-The check requests the API's `/products` endpoint and prints `PASS` if it is reachable. `.env` is ignored by Git; do not commit it.
+Replace `arrays.ts` with another example filename to run a different file.
 
-### Quick setup and run
+### User Profile Validator
 
-From the repository root, run these commands:
+The file `src/profile/profile-validator.ts` contains a `UserProfile` type and sample profiles. It demonstrates optional properties and the use of the nullish coalescing operator (`??`) when checking notification settings.
+
+Run it using:
 
 ```bash
-# 1. Install dependencies
-npm install
-
-# 2. Install the browser used by Playwright
-npx playwright install chromium
-
-# 3. Run all capstone and other test files
-npm test
+npx tsx src/profile/profile-validator.ts
 ```
 
-Only run files from the repository root. Do not move into `tests/Capstone/Page/` before executing Playwright commands.
+## Day 7 – Playwright Browser Tests
 
-## Run the tests
+The following tests cover basic website functionality on the Practice Software Testing website.
 
-Run all tests discovered in the configured `tests/` directory:
+| Test file | What it tests |
+|---|---|
+| `tests/homepage.spec.ts` | Opens the homepage and checks that the expected navigation link is visible |
+| `tests/search.spec.ts` | Searches for products and verifies the expected results |
+| `tests/invalidLogin.spec.ts` | Attempts login with invalid credentials and checks that an error message appears |
 
-```bash
-npm test
-```
+## Day 8 – Quantity and API Tests
 
-Run the quantity test only:
+Day 8 extends the Playwright practice with product quantity functionality and API testing.
 
-```bash
-npx playwright test tests/quantity.spec.ts
-```
+| File | Purpose |
+|---|---|
+| `tests/quantity.spec.ts` | Checks that a shopper can increase the product quantity |
+| `src/Pages/quantity.ts` | Page Object Model for interacting with the product quantity page |
+| `src/endpoints/get.spec.ts` | API test that checks the products endpoint |
+| `features/cartFlow.feature` | Gherkin-style cart scenario notes |
+| `scripts/check.ts` | Checks connectivity to the Toolshop API |
 
-Open the tests in a visible browser or use Playwright's interactive runner:
+## Capstone Tests
 
-```bash
-npx playwright test --headed
-npx playwright test --ui
-```
-
-The tests use the hosted Practice Software Testing site; they do not start a local website. Playwright prints results in the terminal and saves generated test artifacts under `test-results/`.
-
-## Capstone tests
-
-The capstone files are in [`tests/Capstone/Page/`](tests/Capstone/Page/). They contain one Playwright page-object example and one API workflow test.
+The capstone files are located in `tests/Capstone/Page/`. They contain a Playwright page-object example and an API workflow test.
 
 | File | Type | What it tests |
 |---|---|---|
-| `C1 Search by name.ts` | Page object | Provides methods for opening the shop, searching for a product, and checking search results. |
-| `C1 Search by name.spec.ts` | Browser test | Searches the shop for `pliers` and verifies the result count and product names. |
-| `C4 Add to a cart .spec.ts` | API test | Creates a cart, adds the first available product, verifies the cart response and cart contents, then deletes the cart during cleanup. |
+| `C1 Search by name.ts` | Page object | Provides methods for opening the shop, searching for a product, and checking search results |
+| `C1 Search by name.spec.ts` | Browser test | Searches the shop for `pliers` and verifies the result count and product names |
+| `C4 Add to a cart .spec.ts` | API test | Creates a cart, adds the first available product, verifies the cart response and contents, and deletes the cart during cleanup |
 
-Before running the capstone tests, install dependencies and Chromium:
+### Run the Capstone Tests
 
-```bash
-npm install
-npx playwright install chromium
-```
-
-### Run all capstone files
-
-To run both capstone test files:
+Run both capstone test files:
 
 ```bash
 npx playwright test "tests/Capstone/Page"
 ```
 
-Or run every discovered test in the project, including the capstone specs:
-
-```bash
-npm test
-```
-
-### Run the search browser test
-
-`C1 Search by name.ts` is a page object, so it does not run by itself. It is imported by `C1 Search by name.spec.ts`, which is the runnable test file.
-
-Run the browser test from the repository root:
+Run the search browser test:
 
 ```bash
 npx playwright test "tests/Capstone/Page/C1 Search by name.spec.ts"
 ```
 
-Run it in a visible Chromium window:
+Run it with a visible browser:
 
 ```bash
 npx playwright test "tests/Capstone/Page/C1 Search by name.spec.ts" --headed
 ```
 
-### Run the add-to-cart API test
+Run the add-to-cart API test:
 
 ```bash
 npx playwright test "tests/Capstone/Page/C4 Add to a cart .spec.ts"
 ```
 
-The API test uses the `API_URL` value from `.env`. If `API_URL` is not set, it uses `https://api.practicesoftwaretesting.com`.
+## Running the Playwright Tests
 
-### View test results
+Run all configured tests:
+
+```bash
+npm test
+```
+
+Run an individual test:
+
+```bash
+npx playwright test tests/homepage.spec.ts
+```
+
+Run tests with a visible browser:
+
+```bash
+npx playwright test --headed
+```
+
+Open Playwright's interactive test runner:
+
+```bash
+npx playwright test --ui
+```
+
+## Running the API Connectivity Check
+
+Run:
+
+```bash
+npm run check
+```
+
+The check requests the Toolshop API's `/products` endpoint and reports whether the API is reachable.
+
+## Test Reports and Artifacts
+
+Playwright displays test results in the terminal. Generated test artifacts, including failure information and traces when configured, are stored in the `test-results/` directory.
+
+Open the HTML report when one has been generated:
 
 ```bash
 npx playwright show-report
 ```
 
-The browser test uses `TOOLSHOP_URL` from `.env`, or falls back to `https://practicesoftwaretesting.com`. Playwright writes failure traces and run details to `test-results/`.
-
-## Project files
+## Project Configuration
 
 | File or folder | Purpose |
 |---|---|
-| `tests/quantity.spec.ts` | Browser test that checks a shopper can increase the product quantity to 2. |
-| `src/Pages/quantity.ts` | `AddQuantity` page object: opens the product page and locates/updates its quantity field. |
-| `src/endpoints/get.spec.ts` | API test that requests the products endpoint and expects HTTP 200. It is outside the configured `tests/` directory, so `npm test` does not discover it currently. |
-| `features/cartFlow.feature` | Gherkin-style cart scenario notes; it is not executable with the current Playwright-only setup. |
-| `scripts/check.ts` | Checks the Toolshop API connection; run it with `npm run check`. |
-| `tests/Capstone/Page/C1 Search by name.ts` | Page object used by the capstone product-search browser test. |
-| `tests/Capstone/Page/C1 Search by name.spec.ts` | Capstone browser test for searching products by name. |
-| `tests/Capstone/Page/C4 Add to a cart .spec.ts` | Capstone API test for creating a cart and adding a product. |
-| `playwright.config.ts` | Sets `tests/` as the test directory, configures Chromium and the list reporter, and loads environment variables. |
-| `package.json` | Lists project dependencies and the `test` and `check` npm scripts. |
-| `tsconfig.json` | TypeScript compiler settings for the project. |
-| `test-results/` | Generated Playwright test artifacts; this folder is ignored by Git. |
+| `package.json` | Project dependencies and npm scripts |
+| `playwright.config.ts` | Playwright test configuration |
+| `tsconfig.json` | TypeScript compiler configuration |
+| `.env` | Local environment variables; not committed to Git |
+| `tests/` | Playwright test specifications |
+| `scripts/` | Helper scripts |
+| `test-results/` | Generated test artifacts |
+
+**Note:** The Playwright browser tests run against the hosted Practice Software Testing website. They do not start a local website.
+
+## Day 10 – Shopping Cart API Tests
+
+Day 10 focuses on API testing of the Toolshop shopping cart workflow using Playwright's API testing capabilities.
+
+The tests in `tests/api-cart.spec.ts` exercise the shopping cart API through the following steps:
+
+1. Retrieves the available products and dynamically selects a product.
+2. Creates a new shopping cart using `POST /carts`.
+3. Adds the selected product to the cart using `POST /carts/{cartId}`.
+4. Retrieves the cart using `GET /carts/{cartId}`.
+5. Verifies the cart ID, item count, product ID, and quantity.
+6. Deletes the cart after each test to clean up test data.
+7. Sends a request using a nonexistent cart ID and verifies that the API returns `404`.
+
+### Run the Shopping Cart API Tests
+
+Run only the shopping cart API test file:
+
+```bash
+npx playwright test tests/api-cart.spec.ts
+```
+
+Run the tests with a list reporter:
+
+```bash
+npx playwright test tests/api-cart.spec.ts --reporter=list
+```
+
+Generate an HTML report with tracing enabled:
+
+```bash
+npx playwright test tests/api-cart.spec.ts --trace on --reporter=html
+```
+
+Open the report:
+
+```bash
+npx playwright show-report
+```
+
+The API base URL defaults to `https://api.practicesoftwaretesting.com` and can be overridden using `API_URL` in the `.env` file.
+
+Day 10 reinforces API request methods (`GET`, `POST`, and `DELETE`), HTTP status-code validation, response-body assertions, dynamic test data, test isolation, and cleanup.
+
