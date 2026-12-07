@@ -156,6 +156,16 @@ The check requests the Toolshop API's `/products` endpoint and reports whether t
 ## Week 2 Day 9: Shopping Cart API Tests
 
 The test suite in `tests/api-cart.spec.ts` exercises the Toolshop cart API and performs the following tasks:
+Run only the shopping cart API test file:
+
+```bash
+npx playwright test tests/api-cart.spec.ts
+```
+Run the tests with a list of all executed steps:
+
+```bash
+npx playwright test tests/api-cart.spec.ts --reporter=list
+```
 
 1. Retrieves products and dynamically selects the first available product.
 2. Creates a new cart using `POST /carts`.
@@ -174,19 +184,6 @@ Run all tests:
 ```bash
 npm test
 ```
-
-Run only the shopping cart API test file:
-
-```bash
-npx playwright test tests/api-cart.spec.ts
-```
-
-Run the tests with a list of all executed steps:
-
-```bash
-npx playwright test tests/api-cart.spec.ts --reporter=list
-```
-
 ## Test reports and artifacts
 
 Playwright displays test results in the terminal. Generated test artifacts, including failure information and traces when configured, are stored in the `test-results/` directory.
