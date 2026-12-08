@@ -60,7 +60,7 @@ test('creates a cart, adds a product and checks response fields', async ({ reque
   const updatedCart = await cartResponse.json();
 
   expect(updatedCart.id).toBe(cartId);
-  expect(updatedCart.cart_items).toHaveValue;
+  expect(updatedCart.cart_items).toHaveLength(1);
   expect(updatedCart.cart_items[0].product_id).toBe(product.id);
   expect(updatedCart.cart_items[0].quantity).toBe(1);
 });
