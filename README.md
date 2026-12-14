@@ -48,5 +48,5 @@ The file [profile/validator.ts](profile/validator.ts) defines a `UserProfile` ty
 The profile examples print `true`, `false`, and `false` when the file runs:
 
 ```bash
-npx tsx src/profile/validator.ts
+npx tsx src/profile/profile-validator.ts
 ```
